@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 import electron from 'vite-plugin-electron';
-import purgecss from '@fullhuman/postcss-purgecss';
+import { purgeCSSPlugin } from '@fullhuman/postcss-purgecss';
 
 /** 是否处于 Vitest 测试运行环境 */
 const isVitestEnv = Boolean(process.env.VITEST);
@@ -11,7 +11,7 @@ const isVitestEnv = Boolean(process.env.VITEST);
  * @returns PostCSS PurgeCSS 插件配置对象
  */
 const createPurgeCssPlugin = () =>
-  purgecss({
+  purgeCSSPlugin({
     content: ['./index.html', './src/**/*.vue', './src/**/*.ts'],
     defaultExtractor: (content: string): string[] =>
       content.match(/[A-Za-z0-9_-]+/g) ?? [],
