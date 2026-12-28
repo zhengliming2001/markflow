@@ -1,0 +1,419 @@
+/**
+ * Markflow 全局主题与排版变量体系
+ * 默认 Paper 浅色主题挂载于 :root 与 .theme_paper，Ink 深色主题挂载于 .theme_ink，
+ * 自定义主题可通过 .theme_custom 覆盖 --mf_* CSS 自定义属性或 .md_* 样式类。
+ */
+
+:root,
+.theme_paper {
+  color-scheme: light;
+  /* 字体家族定义 */
+  --mf_font_sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mf_font_serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, 'Times New Roman', serif;
+  --mf_font_mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  /* 布局尺寸与间距令牌 */
+  --mf_titlebar_height: 42px;
+  --mf_sidebar_width: 256px;
+  --mf_statusbar_height: 28px;
+  --mf_paper_max_width: 840px;
+
+  /* Paper 浅色温润纸感调色板 */
+  --mf_bg_app: #EFECE4;
+  --mf_bg_sidebar: #F6F4EE;
+  --mf_bg_paper: #FFFEFB;
+  --mf_bg_elevated: #F5F2EB;
+  --mf_bg_hover: rgba(36, 35, 32, 0.05);
+  --mf_bg_active: rgba(36, 99, 77, 0.1);
+  --mf_bg_input: #FFFFFF;
+
+  /* 文字层级颜色 */
+  --mf_text_primary: #22211E;
+  --mf_text_secondary: #58544C;
+  --mf_text_muted: #8F897E;
+  --mf_text_inverse: #FFFEFB;
+
+  /* 边框与分割线 */
+  --mf_border_subtle: rgba(36, 35, 32, 0.09);
+  --mf_border_strong: rgba(36, 35, 32, 0.17);
+
+  /* 强调色与状态提示 */
+  --mf_accent_primary: #24634D;
+  --mf_accent_soft: rgba(36, 99, 77, 0.12);
+  --mf_dirty_dot: #C97A34;
+  --mf_danger_bg: #C44646;
+  --mf_danger_text: #FFFFFF;
+
+  /* Markdown 排版专用变量 */
+  --mf_quote_border: #5B8B77;
+  --mf_quote_bg: #F6F8F6;
+  --mf_code_bg: #F6F4EE;
+  --mf_code_header_bg: #F0EDE5;
+  --mf_inline_code_bg: #F3EFE7;
+  --mf_inline_code_text: #94402E;
+  --mf_table_header_bg: #F3F0E8;
+  --mf_table_stripe_bg: #FAF9F5;
+  --mf_hr_color: rgba(36, 35, 32, 0.12);
+
+  /* 查找高亮与阴影质感 */
+  --mf_match_bg: #FCE588;
+  --mf_match_current_bg: #F5B841;
+  --mf_paper_shadow: 0 6px 24px rgba(42, 37, 28, 0.06), 0 1px 4px rgba(42, 37, 28, 0.04);
+  --mf_float_shadow: 0 12px 32px rgba(32, 29, 23, 0.14), 0 2px 6px rgba(32, 29, 23, 0.06);
+  --mf_scrollbar_thumb: rgba(91, 87, 79, 0.22);
+  --mf_scrollbar_thumb_hover: rgba(91, 87, 79, 0.4);
+
+  /* Paper 浅色代码语法高亮色盘 */
+  --mf_hl_keyword: #7C3A8C;
+  --mf_hl_string: #2E6B47;
+  --mf_hl_comment: #8A8377;
+  --mf_hl_number: #B05A1E;
+  --mf_hl_function: #215A94;
+  --mf_hl_type: #8A6315;
+  --mf_hl_property: #1E6E73;
+  --mf_hl_tag: #A63A3A;
+  --mf_hl_attr: #8E5A21;
+  --mf_hl_operator: #4F6475;
+  --mf_hl_punctuation: #6E695F;
+}
+
+.theme_ink {
+  color-scheme: dark;
+  /* Ink 深色护眼调色板 */
+  --mf_bg_app: #131416;
+  --mf_bg_sidebar: #181A1D;
+  --mf_bg_paper: #1F2125;
+  --mf_bg_elevated: #25282D;
+  --mf_bg_hover: rgba(232, 228, 219, 0.065);
+  --mf_bg_active: rgba(114, 179, 151, 0.16);
+  --mf_bg_input: #17191C;
+
+  /* 文字层级颜色 */
+  --mf_text_primary: #E8E4DB;
+  --mf_text_secondary: #B7B2A8;
+  --mf_text_muted: #7E7A72;
+  --mf_text_inverse: #131416;
+
+  /* 边框与分割线 */
+  --mf_border_subtle: rgba(232, 228, 219, 0.085);
+  --mf_border_strong: rgba(232, 228, 219, 0.16);
+
+  /* 强调色与状态提示 */
+  --mf_accent_primary: #72B397;
+  --mf_accent_soft: rgba(114, 179, 151, 0.18);
+  --mf_dirty_dot: #E09A52;
+  --mf_danger_bg: #B84242;
+  --mf_danger_text: #F7F5EE;
+
+  /* Markdown 排版专用变量 */
+  --mf_quote_border: #6BA88F;
+  --mf_quote_bg: rgba(114, 179, 151, 0.07);
+  --mf_code_bg: #181A1D;
+  --mf_code_header_bg: #1E2024;
+  --mf_inline_code_bg: #292C32;
+  --mf_inline_code_text: #E8A68F;
+  --mf_table_header_bg: #26292F;
+  --mf_table_stripe_bg: rgba(255, 255, 255, 0.025);
+  --mf_hr_color: rgba(232, 228, 219, 0.11);
+
+  /* 查找高亮与阴影质感 */
+  --mf_match_bg: #63501E;
+  --mf_match_current_bg: #8E6E1F;
+  --mf_paper_shadow: 0 4px 20px rgba(0, 0, 0, 0.28), 0 1px 4px rgba(0, 0, 0, 0.18);
+  --mf_float_shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --mf_scrollbar_thumb: rgba(181, 176, 166, 0.22);
+  --mf_scrollbar_thumb_hover: rgba(181, 176, 166, 0.38);
+
+  /* Ink 深色代码语法高亮色盘 */
+  --mf_hl_keyword: #C695E6;
+  --mf_hl_string: #96C989;
+  --mf_hl_comment: #6F7682;
+  --mf_hl_number: #E5A872;
+  --mf_hl_function: #7AB4F5;
+  --mf_hl_type: #E5C67E;
+  --mf_hl_property: #7FC3C3;
+  --mf_hl_tag: #E88388;
+  --mf_hl_attr: #E5B278;
+  --mf_hl_operator: #89B8D8;
+  --mf_hl_punctuation: #9BA0AA;
+}
+
+.theme_pure {
+  color-scheme: light;
+  /* Pure 素宣雅白主题调色板 */
+  --mf_bg_app: #F5F6F7;
+  --mf_bg_sidebar: #F9FAFB;
+  --mf_bg_paper: #FFFFFF;
+  --mf_bg_elevated: #F3F4F6;
+  --mf_bg_hover: rgba(30, 36, 43, 0.045);
+  --mf_bg_active: rgba(51, 78, 104, 0.09);
+  --mf_bg_input: #FFFFFF;
+
+  --mf_text_primary: #1E242B;
+  --mf_text_secondary: #525B66;
+  --mf_text_muted: #88929D;
+  --mf_text_inverse: #FFFFFF;
+
+  --mf_border_subtle: #E5E7EB;
+  --mf_border_strong: #D1D5DB;
+
+  --mf_accent_primary: #334E68;
+  --mf_accent_soft: rgba(51, 78, 104, 0.1);
+  --mf_dirty_dot: #C97A34;
+  --mf_danger_bg: #C44646;
+  --mf_danger_text: #FFFFFF;
+
+  --mf_quote_border: #CBD2D9;
+  --mf_quote_bg: #F6F7F8;
+  --mf_code_bg: #F6F7F8;
+  --mf_code_header_bg: #EEF0F2;
+  --mf_inline_code_bg: #F3F4F6;
+  --mf_inline_code_text: #A33A48;
+  --mf_table_header_bg: #F4F5F7;
+  --mf_table_stripe_bg: #FAFBFC;
+  --mf_hr_color: #E5E7EB;
+
+  --mf_match_bg: #FDE68A;
+  --mf_match_current_bg: #F5B841;
+  --mf_paper_shadow: 0 4px 20px rgba(30, 36, 43, 0.045), 0 1px 2px rgba(30, 36, 43, 0.03);
+  --mf_float_shadow: 0 12px 32px rgba(30, 36, 43, 0.12), 0 2px 6px rgba(30, 36, 43, 0.05);
+  --mf_scrollbar_thumb: rgba(82, 91, 102, 0.22);
+  --mf_scrollbar_thumb_hover: rgba(82, 91, 102, 0.4);
+
+  --mf_hl_keyword: #6B46C1;
+  --mf_hl_string: #226E4D;
+  --mf_hl_comment: #9AA5B1;
+  --mf_hl_number: #B45309;
+  --mf_hl_function: #2B5B84;
+  --mf_hl_type: #8A6315;
+  --mf_hl_property: #1E6E73;
+  --mf_hl_tag: #B83232;
+  --mf_hl_attr: #9C5B1A;
+  --mf_hl_operator: #4E5D6C;
+  --mf_hl_punctuation: #7B8794;
+}
+
+.theme_sepia {
+  color-scheme: light;
+  /* Sepia 羊皮纸复古护眼调色板 */
+  --mf_bg_app: #E8DFCE;
+  --mf_bg_sidebar: #EFE7D8;
+  --mf_bg_paper: #FBF4E6;
+  --mf_bg_elevated: #F2E9D8;
+  --mf_bg_hover: rgba(58, 44, 30, 0.06);
+  --mf_bg_active: rgba(138, 86, 40, 0.12);
+  --mf_bg_input: #FFFBF2;
+
+  --mf_text_primary: #3A2C1E;
+  --mf_text_secondary: #66523E;
+  --mf_text_muted: #988169;
+  --mf_text_inverse: #FBF4E6;
+
+  --mf_border_subtle: rgba(58, 44, 30, 0.11);
+  --mf_border_strong: rgba(58, 44, 30, 0.2);
+
+  --mf_accent_primary: #8A5628;
+  --mf_accent_soft: rgba(138, 86, 40, 0.14);
+  --mf_dirty_dot: #C4682C;
+  --mf_danger_bg: #B53E35;
+  --mf_danger_text: #FFFBF2;
+
+  --mf_quote_border: #B08456;
+  --mf_quote_bg: #F4EBDA;
+  --mf_code_bg: #F1E8D8;
+  --mf_code_header_bg: #E9DEC9;
+  --mf_inline_code_bg: #EEE3CE;
+  --mf_inline_code_text: #8C3B2B;
+  --mf_table_header_bg: #EEE2CC;
+  --mf_table_stripe_bg: #F6EEE0;
+  --mf_hr_color: rgba(58, 44, 30, 0.14);
+
+  --mf_match_bg: #F6D87A;
+  --mf_match_current_bg: #E9AE43;
+  --mf_paper_shadow: 0 6px 24px rgba(58, 44, 30, 0.08), 0 1px 4px rgba(58, 44, 30, 0.05);
+  --mf_float_shadow: 0 12px 32px rgba(48, 36, 24, 0.16), 0 2px 6px rgba(48, 36, 24, 0.08);
+  --mf_scrollbar_thumb: rgba(102, 82, 62, 0.24);
+  --mf_scrollbar_thumb_hover: rgba(102, 82, 62, 0.42);
+
+  --mf_hl_keyword: #8B3E62;
+  --mf_hl_string: #496E2D;
+  --mf_hl_comment: #9A846B;
+  --mf_hl_number: #A34E18;
+  --mf_hl_function: #335B7C;
+  --mf_hl_type: #8B5A12;
+  --mf_hl_property: #306B68;
+  --mf_hl_tag: #9C3B2D;
+  --mf_hl_attr: #8A5A1C;
+  --mf_hl_operator: #695745;
+  --mf_hl_punctuation: #85705A;
+}
+
+.theme_mist {
+  color-scheme: light;
+  /* Mist 雾蓝清冷极简调色板 */
+  --mf_bg_app: #EAEFF4;
+  --mf_bg_sidebar: #F2F5F9;
+  --mf_bg_paper: #FCFDFE;
+  --mf_bg_elevated: #F1F5F9;
+  --mf_bg_hover: rgba(30, 41, 54, 0.05);
+  --mf_bg_active: rgba(43, 91, 132, 0.11);
+  --mf_bg_input: #FFFFFF;
+
+  --mf_text_primary: #1E2936;
+  --mf_text_secondary: #4F5E70;
+  --mf_text_muted: #8190A2;
+  --mf_text_inverse: #FCFDFE;
+
+  --mf_border_subtle: rgba(30, 41, 54, 0.09);
+  --mf_border_strong: rgba(30, 41, 54, 0.17);
+
+  --mf_accent_primary: #2B5B84;
+  --mf_accent_soft: rgba(43, 91, 132, 0.12);
+  --mf_dirty_dot: #C9762E;
+  --mf_danger_bg: #BE424E;
+  --mf_danger_text: #FFFFFF;
+
+  --mf_quote_border: #648FB5;
+  --mf_quote_bg: #F2F6FA;
+  --mf_code_bg: #F1F5F9;
+  --mf_code_header_bg: #E7EEF4;
+  --mf_inline_code_bg: #EDF2F7;
+  --mf_inline_code_text: #9E3C4C;
+  --mf_table_header_bg: #ECF1F6;
+  --mf_table_stripe_bg: #F6F9FC;
+  --mf_hr_color: rgba(30, 41, 54, 0.11);
+
+  --mf_match_bg: #FCE588;
+  --mf_match_current_bg: #F3B644;
+  --mf_paper_shadow: 0 6px 24px rgba(30, 41, 54, 0.06), 0 1px 4px rgba(30, 41, 54, 0.04);
+  --mf_float_shadow: 0 12px 32px rgba(24, 34, 46, 0.14), 0 2px 6px rgba(24, 34, 46, 0.06);
+  --mf_scrollbar_thumb: rgba(79, 94, 112, 0.22);
+  --mf_scrollbar_thumb_hover: rgba(79, 94, 112, 0.4);
+
+  --mf_hl_keyword: #6B3FA0;
+  --mf_hl_string: #1F6F56;
+  --mf_hl_comment: #8090A3;
+  --mf_hl_number: #B45309;
+  --mf_hl_function: #1D5B9B;
+  --mf_hl_type: #7C5A10;
+  --mf_hl_property: #0F6B7A;
+  --mf_hl_tag: #B03A48;
+  --mf_hl_attr: #8C5214;
+  --mf_hl_operator: #4C5F73;
+  --mf_hl_punctuation: #6E8094;
+}
+
+.theme_nord {
+  color-scheme: dark;
+  /* Nord 极夜北欧冷蓝调色板 */
+  --mf_bg_app: #1E242E;
+  --mf_bg_sidebar: #222935;
+  --mf_bg_paper: #272E3B;
+  --mf_bg_elevated: #2D3645;
+  --mf_bg_hover: rgba(229, 233, 240, 0.07);
+  --mf_bg_active: rgba(126, 182, 217, 0.16);
+  --mf_bg_input: #1E242E;
+
+  --mf_text_primary: #E5E9F0;
+  --mf_text_secondary: #B8C2D1;
+  --mf_text_muted: #7B879B;
+  --mf_text_inverse: #1E242E;
+
+  --mf_border_subtle: rgba(229, 233, 240, 0.09);
+  --mf_border_strong: rgba(229, 233, 240, 0.17);
+
+  --mf_accent_primary: #7EB6D9;
+  --mf_accent_soft: rgba(126, 182, 217, 0.18);
+  --mf_dirty_dot: #EBCB8B;
+  --mf_danger_bg: #BF616A;
+  --mf_danger_text: #ECEFF4;
+
+  --mf_quote_border: #81A1C1;
+  --mf_quote_bg: rgba(129, 161, 193, 0.09);
+  --mf_code_bg: #202631;
+  --mf_code_header_bg: #252C38;
+  --mf_inline_code_bg: #323B4B;
+  --mf_inline_code_text: #EBCB8B;
+  --mf_table_header_bg: #2F3847;
+  --mf_table_stripe_bg: rgba(255, 255, 255, 0.025);
+  --mf_hr_color: rgba(229, 233, 240, 0.12);
+
+  --mf_match_bg: #5E5634;
+  --mf_match_current_bg: #8E7632;
+  --mf_paper_shadow: 0 6px 26px rgba(0, 0, 0, 0.32), 0 1px 4px rgba(0, 0, 0, 0.2);
+  --mf_float_shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --mf_scrollbar_thumb: rgba(184, 194, 209, 0.22);
+  --mf_scrollbar_thumb_hover: rgba(184, 194, 209, 0.38);
+
+  --mf_hl_keyword: #B48EAD;
+  --mf_hl_string: #A3BE8C;
+  --mf_hl_comment: #6D7A91;
+  --mf_hl_number: #D08770;
+  --mf_hl_function: #88C0D0;
+  --mf_hl_type: #EBCB8B;
+  --mf_hl_property: #8FBCBB;
+  --mf_hl_tag: #BF616A;
+  --mf_hl_attr: #D08770;
+  --mf_hl_operator: #81A1C1;
+  --mf_hl_punctuation: #9BA6B8;
+}
+
+.theme_forest {
+  color-scheme: dark;
+  /* Forest 苔夜静谧松林调色板 */
+  --mf_bg_app: #121815;
+  --mf_bg_sidebar: #161D19;
+  --mf_bg_paper: #1A231F;
+  --mf_bg_elevated: #202B26;
+  --mf_bg_hover: rgba(227, 235, 229, 0.065);
+  --mf_bg_active: rgba(134, 193, 157, 0.16);
+  --mf_bg_input: #141B18;
+
+  --mf_text_primary: #E3EBE5;
+  --mf_text_secondary: #AEC0B4;
+  --mf_text_muted: #718578;
+  --mf_text_inverse: #121815;
+
+  --mf_border_subtle: rgba(227, 235, 229, 0.085);
+  --mf_border_strong: rgba(227, 235, 229, 0.16);
+
+  --mf_accent_primary: #86C19D;
+  --mf_accent_soft: rgba(134, 193, 157, 0.17);
+  --mf_dirty_dot: #E1B782;
+  --mf_danger_bg: #B54B4D;
+  --mf_danger_text: #F2F7F3;
+
+  --mf_quote_border: #76B08D;
+  --mf_quote_bg: rgba(118, 176, 141, 0.08);
+  --mf_code_bg: #141B18;
+  --mf_code_header_bg: #18211C;
+  --mf_inline_code_bg: #24302A;
+  --mf_inline_code_text: #E8B886;
+  --mf_table_header_bg: #212D27;
+  --mf_table_stripe_bg: rgba(255, 255, 255, 0.025);
+  --mf_hr_color: rgba(227, 235, 229, 0.11);
+
+  --mf_match_bg: #545328;
+  --mf_match_current_bg: #81792B;
+  --mf_paper_shadow: 0 6px 26px rgba(0, 0, 0, 0.34), 0 1px 4px rgba(0, 0, 0, 0.22);
+  --mf_float_shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+  --mf_scrollbar_thumb: rgba(174, 192, 180, 0.22);
+  --mf_scrollbar_thumb_hover: rgba(174, 192, 180, 0.38);
+
+  --mf_hl_keyword: #C5A2DE;
+  --mf_hl_string: #9DD497;
+  --mf_hl_comment: #677B6F;
+  --mf_hl_number: #E5B278;
+  --mf_hl_function: #84BECE;
+  --mf_hl_type: #DFCB84;
+  --mf_hl_property: #7FCBB6;
+  --mf_hl_tag: #E38B8D;
+  --mf_hl_attr: #E1B782;
+  --mf_hl_operator: #8CBFA4;
+  --mf_hl_punctuation: #8DA395;
+}
+
+.theme_custom {
+  /* 自定义主题占位类：保留基础主题回退变量，允许外部 CSS 覆写 --mf_* */
+  color-scheme: normal;
+}

@@ -1,0 +1,26 @@
+/**
+ * Markflow 自定义主题扩展测试样式表（茶绿暖纸风格）
+ * 用于验证自定义 CSS 主题对核心设计变量的覆写与回退行为
+ */
+:root,
+.theme_custom {
+  --mf_bg_app: #eae6dc;
+  --mf_bg_sidebar: #e1dccf;
+  --mf_bg_paper: #fdfaf2;
+  --mf_bg_elevated: #f3efe4;
+  --mf_text_primary: #1f2421;
+  --mf_text_secondary: #4e5651;
+  --mf_text_muted: #7c847e;
+  --mf_border_subtle: #d6d0c2;
+  --mf_accent_primary: #8a4b2a;
+  --mf_quote_border: #a56c4b;
+  --mf_quote_bg: #f6efe7;
+  --mf_code_bg: #f1ebe1;
+  --mf_table_header_bg: #ebe5d8;
+  --mf_table_stripe_bg: #f8f4eb;
+  --mf_match_bg: #f5d27a;
+}
+
+.theme_custom .md_heading_1 {
+  letter-spacing: 0.02em;
+}

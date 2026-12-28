@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#317059" />
+      <stop offset="48%" stop-color="#225442" />
+      <stop offset="100%" stop-color="#173A2D" />
+    </linearGradient>
+    <radialGradient id="topGlow" cx="32%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#5BA185" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#173A2D" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="pageLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F6F1E6" />
+    </linearGradient>
+    <linearGradient id="pageShade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAE2D2" />
+      <stop offset="100%" stop-color="#D7CCB7" />
+    </linearGradient>
+    <linearGradient id="nibAccent" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E7B778" />
+      <stop offset="100%" stop-color="#C88743" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#bgGrad)" />
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#topGlow)" />
+  <g transform="translate(0, -10)">
+    <path d="M256 264 L354 152 C367 137 392 146 392 166 L392 354 C392 369 380 381 365 381 L336 381 C321 381 309 369 309 354 L309 270 L256 330 Z" fill="url(#pageShade)" />
+    <path d="M120 354 L120 166 C120 146 145 137 158 152 L256 264 L256 330 L203 270 L203 354 C203 369 191 381 176 381 L147 381 C132 381 120 369 120 354 Z" fill="url(#pageLight)" />
+    <path d="M256 138 L275 174 L256 210 L237 174 Z" fill="url(#nibAccent)" />
+  </g>
+</svg>

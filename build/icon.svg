@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- 森林松绿缎面主渐变背景 -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#317059" />
+      <stop offset="48%" stop-color="#225442" />
+      <stop offset="100%" stop-color="#173A2D" />
+    </linearGradient>
+
+    <!-- 柔和顶光径向晕染 -->
+    <radialGradient id="topGlow" cx="32%" cy="18%" r="72%">
+      <stop offset="0%" stop-color="#5BA185" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#173A2D" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 象牙纸页左面渐变 -->
+    <linearGradient id="pageLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F6F1E6" />
+    </linearGradient>
+
+    <!-- 暖亚麻纸页折面阴影渐变 -->
+    <linearGradient id="pageShade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAE2D2" />
+      <stop offset="100%" stop-color="#D7CCB7" />
+    </linearGradient>
+
+    <!-- 琥珀金笔锋点缀 -->
+    <linearGradient id="nibAccent" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E7B778" />
+      <stop offset="100%" stop-color="#C88743" />
+    </linearGradient>
+
+    <!-- 柔和纸页立体投影 -->
+    <filter id="paperShadow" x="-16%" y="-14%" width="132%" height="136%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0C221A" flood-opacity="0.36" />
+    </filter>
+  </defs>
+
+  <!-- 现代桌面圆角方形底座 -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bgGrad)" />
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#topGlow)" />
+  <rect
+    x="26"
+    y="26"
+    width="460"
+    height="460"
+    rx="106"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-opacity="0.14"
+    stroke-width="3"
+  />
+
+  <!-- 核心图形：象牙宣纸折页融合成流畅的 M 与书写流动感（垂直精确居中） -->
+  <g transform="translate(0, -10)" filter="url(#paperShadow)">
+    <!-- 右侧主折面（微暗呈现纸张立体层次） -->
+    <path
+      d="M256 264 L350 156 C362 142 386 150 386 169 L386 350 C386 364 374 376 360 376 L332 376 C318 376 306 364 306 350 L306 270 L256 326 Z"
+      fill="url(#pageShade)"
+    />
+
+    <!-- 左侧主折面（纯净象牙亮白，形成流畅的折叠 M 字轮廓） -->
+    <path
+      d="M126 350 L126 169 C126 150 150 142 162 156 L256 264 L256 326 L206 270 L206 350 C206 364 194 376 180 376 L152 376 C138 376 126 364 126 350 Z"
+      fill="url(#pageLight)"
+    />
+
+    <!-- 中央折叠顶脊柔光高光，增强纸感立体 -->
+    <path
+      d="M162 156 L256 264 L350 156 L326 184 L256 264 L186 184 Z"
+      fill="#FFFFFF"
+      fill-opacity="0.4"
+    />
+
+    <!-- 极简书写菱形墨点（呼应钢笔尖与 Markflow 灵感落笔） -->
+    <path
+      d="M256 142 L274 176 L256 210 L238 176 Z"
+      fill="url(#nibAccent)"
+    />
+  </g>
+</svg>
