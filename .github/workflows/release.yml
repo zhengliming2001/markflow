@@ -52,7 +52,23 @@ jobs:
       - name: Build application
         run: pnpm build
 
-      - name: Package and publish Windows NSIS installer
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm exec electron-builder --win nsis --x64 --publish always
+      - name: Package Windows NSIS installer
+        run: pnpm exec electron-builder --win nsis --x64 --publish never
+
+      - name: List release artifacts
+        shell: pwsh
+        run: Get-ChildItem -Path release -File | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Markflow ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          files: |
+            release/Markflow-*-win-x64.exe
+            release/Markflow-*-win-x64.exe.blockmap
+            release/latest.yml
