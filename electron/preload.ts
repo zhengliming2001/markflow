@@ -29,6 +29,7 @@ import type {
   TabContextMenuPayload,
   UnsavedConfirmChoice,
   UnsubscribeFn,
+  UpdateStatusPayload,
   WorkspaceSearchHit,
   WorkspaceSearchParams
 } from '../src/types/markflow';
@@ -38,6 +39,15 @@ import type {
  */
 const markflowApi: MarkflowApi = {
   getPlatform: (): Promise<PlatformType> => ipcRenderer.invoke('app:getPlatform'),
+
+  getAppVersion: (): Promise<string> => ipcRenderer.invoke('app:getVersion'),
+
+  checkForUpdates: (isManual = true): Promise<UpdateStatusPayload> =>
+    ipcRenderer.invoke('update:check', isManual),
+
+  downloadUpdate: (): Promise<void> => ipcRenderer.invoke('update:download'),
+
+  installUpdateNow: (): Promise<void> => ipcRenderer.invoke('update:installNow'),
 
   minimizeWindow: (): Promise<void> => ipcRenderer.invoke('window:minimize'),
 
@@ -183,6 +193,21 @@ const markflowApi: MarkflowApi = {
     ipcRenderer.on('window:beforeCloseRequest', listener);
     return () => {
       ipcRenderer.removeListener('window:beforeCloseRequest', listener);
+    };
+  },
+
+  onUpdateStatusChanged: (
+    callback: (payload: UpdateStatusPayload) => void
+  ): UnsubscribeFn => {
+    const listener = (
+      _event: IpcRendererEvent,
+      payload: UpdateStatusPayload
+    ): void => {
+      callback(payload);
+    };
+    ipcRenderer.on('update:statusChanged', listener);
+    return () => {
+      ipcRenderer.removeListener('update:statusChanged', listener);
     };
   },
 

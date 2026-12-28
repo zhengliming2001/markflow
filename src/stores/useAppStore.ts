@@ -17,7 +17,8 @@ import type {
   ThemeMode,
   TreeInlineEditState,
   TypographyPrefs,
-  UnsubscribeFn
+  UnsubscribeFn,
+  UpdateStatusPayload
 } from '../types/markflow';
 import { BUILTIN_THEME_MAP, isBuiltinThemeId } from '../core/themeRegistry';
 import {
@@ -426,6 +427,23 @@ const activeBlockId = ref<string | null>(null);
 
 /** 当前高亮的大纲项 ID */
 const activeOutlineId = ref<string | null>(null);
+
+/** 默认 GitHub Releases 发布页兜底地址 */
+const DEFAULT_UPDATE_RELEASE_URL =
+  'https://github.com/zhengliming2001/markflow/releases';
+
+/** 当前运行的应用版本号 */
+const appVersion = ref<string>('0.1.0');
+
+/** 当前自动更新状态负载 */
+const updateStatus = ref<UpdateStatusPayload>({
+  phase: 'idle',
+  currentVersion: '0.1.0',
+  releasePageUrl: DEFAULT_UPDATE_RELEASE_URL
+});
+
+/** 更新提示弹窗是否处于打开状态 */
+const isUpdateDialogOpen = ref<boolean>(false);
 
 /** 运行平台标识 */
 const platform = ref<PlatformType>('win32');
@@ -2195,6 +2213,9 @@ const handleMenuAction = (payload: MenuActionPayload): void => {
     case 'tabCloseAll':
       void closeAllTabs();
       break;
+    case 'checkForUpdates':
+      void checkForUpdatesAction(true);
+      break;
     default:
       break;
   }
@@ -2242,6 +2263,135 @@ const handleExternalFileChanged = async (
   } else {
     setStatusNotice('已保留当前编辑内容');
   }
+};
+
+/**
+ * 接收主进程推送的自动更新状态，并按“不打扰写作”原则决定是否弹出提示框
+ * @param payload 最新更新状态负载
+ */
+const handleUpdateStatusChanged = (payload: UpdateStatusPayload): void => {
+  updateStatus.value = payload;
+  if (payload.currentVersion) {
+    appVersion.value = payload.currentVersion;
+  }
+
+  if (payload.phase === 'available' || payload.phase === 'downloaded') {
+    isUpdateDialogOpen.value = true;
+    return;
+  }
+
+  if (payload.isManualCheck) {
+    isUpdateDialogOpen.value = true;
+    if (payload.phase === 'upToDate') {
+      setStatusNotice(`当前已是最新版本（v${payload.currentVersion}）`);
+    }
+  }
+};
+
+/**
+ * 打开更新弹窗并触发检查更新（若已有待安装/下载中状态则直接展开弹窗）
+ * @param isManual 是否由用户手动点击触发
+ */
+const checkForUpdatesAction = async (isManual = true): Promise<void> => {
+  const api = getBridgeApi();
+  if (!api) {
+    if (isManual) {
+      updateStatus.value = {
+        phase: 'unsupported',
+        currentVersion: appVersion.value,
+        errorMessage: '当前环境不支持检查更新。',
+        isManualCheck: true,
+        releasePageUrl: DEFAULT_UPDATE_RELEASE_URL
+      };
+      isUpdateDialogOpen.value = true;
+    }
+    return;
+  }
+
+  if (
+    isManual &&
+    (updateStatus.value.phase === 'available' ||
+      updateStatus.value.phase === 'downloading' ||
+      updateStatus.value.phase === 'downloaded')
+  ) {
+    isUpdateDialogOpen.value = true;
+    return;
+  }
+
+  if (isManual) {
+    updateStatus.value = {
+      ...updateStatus.value,
+      phase: 'checking',
+      currentVersion: appVersion.value,
+      isManualCheck: true,
+      releasePageUrl: updateStatus.value.releasePageUrl || DEFAULT_UPDATE_RELEASE_URL
+    };
+    isUpdateDialogOpen.value = true;
+  }
+
+  try {
+    const result = await api.checkForUpdates(isManual);
+    handleUpdateStatusChanged(result);
+  } catch {
+    if (isManual) {
+      updateStatus.value = {
+        ...updateStatus.value,
+        phase: 'error',
+        currentVersion: appVersion.value,
+        errorMessage: '检查更新时发生异常，请稍后重试或前往发布页下载。',
+        isManualCheck: true,
+        releasePageUrl: DEFAULT_UPDATE_RELEASE_URL
+      };
+      isUpdateDialogOpen.value = true;
+    }
+  }
+};
+
+/**
+ * 用户确认后开始后台下载新版本安装包
+ */
+const startDownloadUpdate = async (): Promise<void> => {
+  const api = getBridgeApi();
+  if (!api) {
+    return;
+  }
+  await api.downloadUpdate();
+};
+
+/**
+ * 安装已下载的新版本前先执行未保存文档确认，确认后退出并拉起安装器
+ */
+const installUpdateNowAction = async (): Promise<void> => {
+  const api = getBridgeApi();
+  if (!api) {
+    return;
+  }
+  const canProceed = await confirmProceedIfDirty();
+  if (!canProceed) {
+    setStatusNotice('已取消重启安装，请先处理未保存文档');
+    return;
+  }
+  await api.installUpdateNow();
+};
+
+/**
+ * 在默认浏览器中打开 GitHub Releases 发布页（下载失败时的兜底入口）
+ */
+const openUpdateReleasePage = async (): Promise<void> => {
+  const api = getBridgeApi();
+  if (!api) {
+    return;
+  }
+  await api.openExternal(
+    updateStatus.value.releasePageUrl || DEFAULT_UPDATE_RELEASE_URL
+  );
+};
+
+/**
+ * 关闭更新提示弹窗（若正在下载则保持后台继续下载）
+ */
+const dismissUpdateDialog = (): void => {
+  isUpdateDialogOpen.value = false;
 };
 
 /**
@@ -2332,6 +2482,14 @@ const initializeApp = async (): Promise<UnsubscribeFn> => {
   try {
     platform.value = await api.getPlatform();
     isMaximized.value = await api.isWindowMaximized();
+    const version = await api.getAppVersion();
+    if (version) {
+      appVersion.value = version;
+      updateStatus.value = {
+        ...updateStatus.value,
+        currentVersion: version
+      };
+    }
   } catch {
     // 忽略启动阶段平台探测异常并维持默认值
   }
@@ -2360,6 +2518,12 @@ const initializeApp = async (): Promise<UnsubscribeFn> => {
   unsubscribers.push(
     api.onExternalFileChanged((payload) => {
       void handleExternalFileChanged(payload);
+    })
+  );
+
+  unsubscribers.push(
+    api.onUpdateStatusChanged((payload) => {
+      handleUpdateStatusChanged(payload);
     })
   );
 
@@ -2491,5 +2655,15 @@ export const useAppStore = () => ({
   // 菜单分发与生命周期
   registerEditorCommandHandler,
   handleMenuAction,
-  initializeApp
+  initializeApp,
+
+  // 自动更新状态与操作
+  appVersion,
+  updateStatus,
+  isUpdateDialogOpen,
+  checkForUpdatesAction,
+  startDownloadUpdate,
+  installUpdateNowAction,
+  openUpdateReleasePage,
+  dismissUpdateDialog
 });

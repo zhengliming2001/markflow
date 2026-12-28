@@ -39,6 +39,7 @@ const createPurgeCssPlugin = () =>
         'is_drag_over',
         'search_match_mark',
         'is_current_match',
+        'is_spinning',
         'no_drag_control'
       ],
       deep: [
@@ -56,6 +57,8 @@ const createPurgeCssPlugin = () =>
         /^workspace_/,
         /^outline_level_/,
         /^theme_/,
+        /^update_/,
+        /^status_update/,
         /^is_/,
         /^platform_/,
         /^mode_/,

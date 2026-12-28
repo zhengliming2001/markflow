@@ -478,6 +478,43 @@ export interface ExternalFileChangedPayload {
   content?: string;
 }
 
+/** 自动更新状态阶段 */
+export type UpdatePhase =
+  | 'idle'
+  | 'checking'
+  | 'available'
+  | 'upToDate'
+  | 'downloading'
+  | 'downloaded'
+  | 'error'
+  | 'unsupported';
+
+/** 渲染进程展示用的更新状态负载 */
+export interface UpdateStatusPayload {
+  /** 当前更新阶段 */
+  phase: UpdatePhase;
+  /** 当前运行版本号 */
+  currentVersion: string;
+  /** 最新可用版本号（若已发现） */
+  latestVersion?: string;
+  /** 更新说明纯文本摘要 */
+  releaseNotes?: string;
+  /** 下载进度百分比（0-100） */
+  progressPercent?: number;
+  /** 已下载字节数 */
+  transferredBytes?: number;
+  /** 总字节数 */
+  totalBytes?: number;
+  /** 下载速率（字节/秒） */
+  bytesPerSecond?: number;
+  /** 错误提示文案 */
+  errorMessage?: string;
+  /** 本次检查是否由用户手动触发 */
+  isManualCheck?: boolean;
+  /** GitHub Release 页面兜底下载链接 */
+  releasePageUrl?: string;
+}
+
 /** IPC 事件取消订阅函数 */
 export type UnsubscribeFn = () => void;
 
@@ -556,6 +593,18 @@ export interface MarkflowApi {
   /** 监听当前打开文件的外部变更事件 */
   onExternalFileChanged: (
     callback: (payload: ExternalFileChangedPayload) => void
+  ) => UnsubscribeFn;
+  /** 获取当前应用版本号 */
+  getAppVersion: () => Promise<string>;
+  /** 触发一次软件更新检查 */
+  checkForUpdates: (isManual?: boolean) => Promise<UpdateStatusPayload>;
+  /** 开始下载已发现的新版本安装包 */
+  downloadUpdate: () => Promise<void>;
+  /** 退出当前应用并安装已下载的新版本 */
+  installUpdateNow: () => Promise<void>;
+  /** 监听主进程推送的自动更新状态变更 */
+  onUpdateStatusChanged: (
+    callback: (payload: UpdateStatusPayload) => void
   ) => UnsubscribeFn;
   /** 从拖拽的 File 对象获取真实磁盘路径 */
   getFilePathFromDrop: (file: File) => string;

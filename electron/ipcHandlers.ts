@@ -1,4 +1,4 @@
-import { BrowserWindow, dialog, ipcMain, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -23,6 +23,7 @@ import type {
   SaveImageResult,
   TabContextMenuPayload,
   UnsavedConfirmChoice,
+  UpdateStatusPayload,
   WorkspaceSearchHit,
   WorkspaceSearchParams
 } from '../src/types/markflow';
@@ -52,6 +53,11 @@ import {
   popupNativeExportMenu,
   popupNativeTabContextMenu
 } from './menuService';
+import {
+  checkForUpdates,
+  installDownloadedUpdate,
+  startUpdateDownload
+} from './updateService';
 
 /** 允许外部打开的安全 URL 协议集合 */
 const ALLOWED_EXTERNAL_PROTOCOLS = new Set(['http:', 'https:']);
@@ -88,6 +94,22 @@ export const registerIpcHandlers = (
       return process.platform;
     }
     return 'win32';
+  });
+
+  ipcMain.handle('app:getVersion', (): string => app.getVersion());
+
+  ipcMain.handle(
+    'update:check',
+    async (_event, isManual = true): Promise<UpdateStatusPayload> =>
+      await checkForUpdates(Boolean(isManual))
+  );
+
+  ipcMain.handle('update:download', async (): Promise<void> => {
+    await startUpdateDownload();
+  });
+
+  ipcMain.handle('update:installNow', (): void => {
+    installDownloadedUpdate();
   });
 
   ipcMain.handle('window:minimize', (): void => {

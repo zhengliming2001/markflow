@@ -132,6 +132,21 @@ export const buildApplicationMenu = (
     ]
   });
 
+  template.push({
+    label: '帮助',
+    submenu: [
+      {
+        label: '检查更新...',
+        click: () => {
+          const win = getMainWindow();
+          if (win && !win.isDestroyed()) {
+            emitMenuAction(win, { action: 'checkForUpdates' });
+          }
+        }
+      }
+    ]
+  });
+
   if (!app.isPackaged) {
     template.push({
       label: '开发调试',

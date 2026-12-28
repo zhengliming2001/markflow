@@ -35,3 +35,8 @@ linux:
   target:
     - AppImage
   category: Office
+publish:
+  - provider: github
+    owner: zhengliming2001
+    repo: markflow
+    releaseType: release

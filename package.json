@@ -1,7 +1,7 @@
 {
   "name": "markflow",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "main": "dist-electron/main.js",
   "scripts": {
@@ -12,6 +12,7 @@
     "dist:win": "vite build && electron-builder --win nsis --x64"
   },
   "dependencies": {
+    "electron-updater": "^6.8.11",
     "katex": "^0.19.4",
     "lucide-vue-next": "^0.475.0",
     "mermaid": "^13.0.0",

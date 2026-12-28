@@ -1,5 +1,14 @@
 <script setup lang="ts">
-import { AlignCenterVertical, Code2, Crosshair, Eye, Save } from 'lucide-vue-next';
+import { computed } from 'vue';
+import {
+  AlignCenterVertical,
+  Code2,
+  Crosshair,
+  Download,
+  Eye,
+  RefreshCw,
+  Save
+} from 'lucide-vue-next';
 import { useAppStore } from '../stores/useAppStore';
 
 /**
@@ -13,11 +22,49 @@ const {
   isTypewriterMode,
   isAutoSaveEnabled,
   statusNotice,
+  appVersion,
+  updateStatus,
   toggleEditorMode,
   toggleFocusMode,
   toggleTypewriterMode,
-  toggleAutoSave
+  toggleAutoSave,
+  checkForUpdatesAction
 } = useAppStore();
+
+/**
+ * 当前是否存在待下载或待安装的新版本
+ */
+const hasPendingUpdate = computed<boolean>(
+  () =>
+    updateStatus.value.phase === 'available' ||
+    updateStatus.value.phase === 'downloaded'
+);
+
+/**
+ * 更新检查按钮悬停提示文案
+ */
+const updateButtonTitle = computed<string>(() => {
+  if (updateStatus.value.phase === 'checking') {
+    return '正在检查更新…';
+  }
+  if (updateStatus.value.phase === 'downloading') {
+    return `正在下载新版本（${updateStatus.value.progressPercent ?? 0}%）`;
+  }
+  if (updateStatus.value.phase === 'downloaded') {
+    return `新版本 v${updateStatus.value.latestVersion || ''} 已就绪，点击重启安装`;
+  }
+  if (updateStatus.value.phase === 'available') {
+    return `发现新版本 v${updateStatus.value.latestVersion || ''}，点击查看`;
+  }
+  return `检查更新（当前 v${appVersion.value}）`;
+});
+
+/**
+ * 响应状态栏更新图标按钮点击
+ */
+const handleCheckUpdateClick = (): void => {
+  void checkForUpdatesAction(true);
+};
 </script>
 
 <template>
@@ -75,6 +122,30 @@ const {
         <Code2 v-if="editorMode === 'source'" :size="12" />
         <Eye v-else :size="12" />
         <span>{{ editorMode === 'source' ? '源码模式' : '实时预览' }}</span>
+      </button>
+      <span class="status_divider" />
+      <button
+        type="button"
+        class="status_update_btn"
+        :class="{ is_has_update: hasPendingUpdate }"
+        :title="updateButtonTitle"
+        :aria-label="updateButtonTitle"
+        @click="handleCheckUpdateClick"
+      >
+        <Download
+          v-if="hasPendingUpdate || updateStatus.phase === 'downloading'"
+          :size="12"
+        />
+        <RefreshCw
+          v-else
+          :size="12"
+          :class="{ is_spinning: updateStatus.phase === 'checking' }"
+        />
+        <span
+          v-if="updateStatus.phase === 'downloading'"
+          class="status_update_pct"
+        >{{ updateStatus.progressPercent ?? 0 }}%</span>
+        <span v-if="hasPendingUpdate" class="status_update_dot" />
       </button>
     </div>
   </footer>

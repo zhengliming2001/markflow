@@ -7,6 +7,11 @@ import {
 } from './ipcHandlers';
 import { stopWatchingActiveFile } from './fileWatchService';
 import { buildApplicationMenu } from './menuService';
+import {
+  clearStartupUpdateTimer,
+  initializeUpdateService,
+  scheduleStartupUpdateCheck
+} from './updateService';
 
 /** 当前模块文件绝对路径 */
 const currentFilePath = fileURLToPath(import.meta.url);
@@ -99,6 +104,7 @@ const createMainWindow = (): void => {
   });
 
   win.on('closed', () => {
+    clearStartupUpdateTimer();
     stopWatchingActiveFile();
     resetInsertedCustomCssKey();
     if (mainWindow === win) {
@@ -146,7 +152,14 @@ const handleConfirmCloseAllowed = (allowClose: boolean): void => {
 
 void app.whenReady().then(() => {
   registerIpcHandlers(() => mainWindow, handleConfirmCloseAllowed);
+  initializeUpdateService(
+    () => mainWindow,
+    () => {
+      allowForceClose = true;
+    }
+  );
   createMainWindow();
+  scheduleStartupUpdateCheck();
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) {

@@ -8,6 +8,7 @@ import editorWorkspace from './components/editorWorkspace.vue';
 import sideBar from './components/sideBar.vue';
 import statusBar from './components/statusBar.vue';
 import titleBar from './components/titleBar.vue';
+import updateDialog from './components/updateDialog.vue';
 
 /**
  * 全局应用状态与跨组件核心动作
@@ -318,5 +319,7 @@ onBeforeUnmount(() => {
     <div class="editor_drag_overlay">
       <div class="editor_drag_card">释放以打开 Markdown 文档或自动归档插入图片</div>
     </div>
+
+    <updateDialog />
   </div>
 </template>
