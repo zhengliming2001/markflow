@@ -1,0 +1,115 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Markflow: 启动开发模式 (dev)",
+      "detail": "启动开发服务与桌面窗口热重载",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["dev"],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Markflow: 类型检查 (typecheck)",
+      "detail": "执行前端与工程配置类型检查",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["typecheck"],
+      "group": "none",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": "$tsc"
+    },
+    {
+      "label": "Markflow: 运行测试 (test)",
+      "detail": "运行全部单元与契约测试",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["test"],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Markflow: 构建产物 (build)",
+      "detail": "编译前端与桌面端产物（不生成安装包）",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["build"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Markflow: 打包 Windows 安装包 x64 (dist:win)",
+      "detail": "构建并生成可自选目录的 NSIS 安装程序（release/Markflow-0.1.0-win-x64.exe）",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["dist:win"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Markflow: 打包 Windows 安装包 x64 · 国内镜像 (dist:win)",
+      "detail": "自动配置 npmmirror 镜像加速下载 Electron / NSIS 二进制并生成 .exe 安装包",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["dist:win"],
+      "options": {
+        "env": {
+          "ELECTRON_MIRROR": "https://npmmirror.com/mirrors/electron/",
+          "ELECTRON_BUILDER_BINARIES_MIRROR": "https://npmmirror.com/mirrors/electron-builder-binaries/"
+        }
+      },
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Markflow: 打开安装包目录 (release)",
+      "detail": "在资源管理器中打开 release 输出目录",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "if (Test-Path release) { Invoke-Item release } else { Write-Host '尚未生成 release 目录，请先执行打包任务。' }"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -68,6 +68,11 @@ const {
 } = useAppStore();
 
 /**
+ * 产品图标访问地址（兼容开发模式与离线 file:// 打包路径）
+ */
+const markflowIconUrl = `${import.meta.env.BASE_URL}markflow_icon.svg`;
+
+/**
  * 标题栏“+ 插入”下拉面板是否展开（受全局浮层互斥状态控制）
  */
 const isInsertMenuOpen = computed<boolean>(() => activePopover.value === 'insert');
@@ -266,7 +271,7 @@ onBeforeUnmount(() => {
       <div class="titlebar_center_group">
         <div class="titlebar_brand_badge" aria-label="Markflow">
           <img
-            src="/markflow_icon.svg"
+            :src="markflowIconUrl"
             alt="Markflow"
             class="titlebar_brand_icon_img"
           />

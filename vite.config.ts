@@ -71,6 +71,7 @@ export default defineConfig(({ command }) => {
   const isBuildCommand = command === 'build';
 
   return {
+    base: './',
     plugins: [
       vue(),
       ...(isVitestEnv

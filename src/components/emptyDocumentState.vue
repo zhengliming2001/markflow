@@ -14,6 +14,11 @@ const {
 } = useAppStore();
 
 /**
+ * 产品图标访问地址（兼容开发模式与离线 file:// 打包路径）
+ */
+const markflowIconUrl = `${import.meta.env.BASE_URL}markflow_icon.svg`;
+
+/**
  * 当前平台主键文案（macOS 为 Cmd，其余为 Ctrl）
  */
 const modKey = computed<string>(() => (platform.value === 'darwin' ? 'Cmd' : 'Ctrl'));
@@ -24,7 +29,7 @@ const modKey = computed<string>(() => (platform.value === 'darwin' ? 'Cmd' : 'Ct
     <div class="empty_doc_card">
       <div class="empty_doc_emblem">
         <img
-          src="/markflow_icon.svg"
+          :src="markflowIconUrl"
           alt="Markflow"
           class="empty_doc_icon_img"
         />

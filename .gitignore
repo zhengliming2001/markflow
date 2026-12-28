@@ -48,6 +48,8 @@ yarn-error.log*
 # 编辑器与 IDE 配置
 .vscode/*
 !.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
 .idea/
 *.suo
 *.ntvs*
