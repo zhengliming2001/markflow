@@ -10,7 +10,7 @@
     "test": "vitest run",
     "build": "vite build",
     "clean:release": "node -e \"require('fs').rmSync('release',{recursive:true,force:true})\"",
-    "dist:win": "vite build && pnpm clean:release && electron-builder --win nsis --x64"
+    "dist:win": "vite build && pnpm clean:release && electron-builder --win nsis --x64 && node scripts/renameUnpacked.mjs"
   },
   "dependencies": {
     "electron-updater": "^6.8.11",
